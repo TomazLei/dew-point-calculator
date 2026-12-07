@@ -11,7 +11,7 @@ Preprosta aplikacija za Android v slovenščini. Izračuna temperaturo rosišča
 1. Vnesi temperaturo zraka v °C.
 2. Vnesi relativno vlažnost v odstotkih.
 3. Vnesi temperaturo jekla v °C.
-4. Pritisni **Izračunaj rosišče**.
+4. Po vnosu vseh treh meritev se rosišče izračuna samodejno. Za takojšen ponovni izračun pritisni **Izračun rosišča**.
 
 Vrednost rosišča je izračunana z Magnusovo enačbo. Če je površina jekla pri rosišču ali hladnejša, aplikacija opozori na možnost kondenzacije. Vnosi temperature sprejemajo decimalno vejico ali piko.
 
