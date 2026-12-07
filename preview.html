@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fb">
+  <title>Rosišče jekla</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #172b46;
+      background: #f3f6fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --blue: #2764d8;
+      --muted: #63738a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 16px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 0%, #e1ebfb 0, #f3f6fb 48rem);
+    }
+    .phone {
+      width: min(100%, 430px);
+      padding: 28px 24px 24px;
+      border: 1px solid #e2e8f1;
+      border-radius: 28px;
+      background: #f3f6fb;
+      box-shadow: 0 24px 70px #1732531c;
+    }
+    .eyebrow { margin: 0 0 8px; color: var(--blue); font-size: 12px; font-weight: 750; letter-spacing: .08em; }
+    h1 { margin: 0; font-size: 30px; line-height: 1.15; letter-spacing: -.025em; }
+    .intro { margin: 10px 0 24px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .field { margin: 0 0 16px; }
+    label { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 650; }
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      min-height: 54px;
+      padding: 0 14px;
+      border: 1px solid #d6dfea;
+      border-radius: 12px;
+      background: white;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .input-wrap:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px #2764d81a; }
+    input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #172b46;
+      font: inherit;
+      font-size: 17px;
+    }
+    input::placeholder { color: #8a98ab; }
+    .unit { margin-left: 10px; color: var(--muted); font-size: 15px; }
+    .error { display: none; margin: 5px 2px 0; color: #a13c25; font-size: 12px; }
+    .field.invalid .input-wrap { border-color: #b94a36; }
+    .field.invalid .error { display: block; }
+    button {
+      width: 100%;
+      min-height: 54px;
+      margin-top: 4px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--blue);
+      box-shadow: 0 5px 12px #2764d833;
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    button:hover { background: #2058c5; }
+    button:focus-visible { outline: 3px solid #90b4ff; outline-offset: 3px; }
+    .result {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 18px;
+      background: #15365f;
+      color: white;
+    }
+    .result-label { margin: 0; color: #bed3f0; font-size: 12px; font-weight: 750; letter-spacing: .06em; }
+    .dewpoint { margin: 5px 0 0; font-size: 34px; font-weight: 750; letter-spacing: -.02em; }
+    .difference { margin: 10px 0 0; font-size: 14px; }
+    .status { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: white; color: #172b46; font-size: 14px; line-height: 1.45; }
+    .status.risk { color: #8d4b08; }
+    .status.clear { color: #17613f; }
+    .note { margin: 18px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    @media (max-width: 480px) {
+      body { display: block; padding: 0; background: #f3f6fb; }
+      .phone { min-height: 100vh; width: 100%; padding-top: 30px; border: 0; border-radius: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone">
+    <p class="eyebrow">MERITEV POGOJEV</p>
+    <h1>Rosišče jekla</h1>
+    <p class="intro">Izračunaj rosišče zraka in preveri, ali se na jekleni površini lahko nabira kondenz.</p>
+
+    <form id="calculator" novalidate>
+      <div class="field" id="air-field">
+        <label for="air">Temperatura zraka</label>
+        <div class="input-wrap"><input id="air" inputmode="decimal" autocomplete="off" placeholder="npr. 20,0" aria-describedby="air-error"><span class="unit">°C</span></div>
+        <p class="error" id="air-error"></p>
+      </div>
+      <div class="field" id="humidity-field">
+        <label for="humidity">Relativna vlažnost</label>
+        <div class="input-wrap"><input id="humidity" inputmode="decimal" autocomplete="off" placeholder="npr. 65" aria-describedby="humidity-error"><span class="unit">%</span></div>
+        <p class="error" id="humidity-error"></p>
+      </div>
+      <div class="field" id="steel-field">
+        <label for="steel">Temperatura jekla</label>
+        <div class="input-wrap"><input id="steel" inputmode="decimal" autocomplete="off" placeholder="npr. 18,0" aria-describedby="steel-error"><span class="unit">°C</span></div>
+        <p class="error" id="steel-error"></p>
+      </div>
+      <button type="submit">Izračunaj rosišče</button>
+    </form>
+
+    <section class="result" aria-live="polite" aria-label="Rezultat izračuna">
+      <p class="result-label">IZRAČUNANO ROSIŠČE</p>
+      <p class="dewpoint" id="dewpoint">— °C</p>
+      <p class="difference" id="difference">Razlika do temperature jekla: —</p>
+    </section>
+    <p class="status" id="status" role="status">Vnesi meritve in pritisni »Izračunaj rosišče«.</p>
+    <p class="note">Rosišče se izračuna iz temperature zraka in relativne vlažnosti. Temperatura jekla se uporabi za oceno možnosti kondenzacije.</p>
+  </main>
+  <script>
+    const form = document.querySelector("#calculator");
+    const numberFormat = new Intl.NumberFormat("sl-SI", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const fields = {
+      air: { input: document.querySelector("#air"), block: document.querySelector("#air-field"), error: document.querySelector("#air-error") },
+      humidity: { input: document.querySelector("#humidity"), block: document.querySelector("#humidity-field"), error: document.querySelector("#humidity-error") },
+      steel: { input: document.querySelector("#steel"), block: document.querySelector("#steel-field"), error: document.querySelector("#steel-error") }
+    };
+
+    function read(field, label, min, max, rangeMessage) {
+      const raw = field.input.value.trim().replace(",", ".");
+      field.block.classList.remove("invalid");
+      field.input.removeAttribute("aria-invalid");
+      field.error.textContent = "";
+      let message = "";
+      const value = Number(raw);
+      if (raw === "") message = "Vnesi vrednost.";
+      else if (!Number.isFinite(value)) message = "Vnesi veljavno številko.";
+      else if (value < min || value > max) message = rangeMessage;
+      if (message) {
+        field.block.classList.add("invalid");
+        field.input.setAttribute("aria-invalid", "true");
+        field.error.textContent = message;
+        return null;
+      }
+      return value;
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const air = read(fields.air, "Temperatura zraka", -45, 60, "Temperatura zraka mora biti med −45 in 60 °C.");
+      const humidity = read(fields.humidity, "Relativna vlažnost", 1, 100, "Relativna vlažnost mora biti med 1 in 100 %.");
+      const steel = read(fields.steel, "Temperatura jekla", -100, 100, "Temperatura jekla mora biti med −100 in 100 °C.");
+      if (air === null || humidity === null || steel === null) return;
+
+      const a = 17.62;
+      const b = 243.12;
+      const gamma = Math.log(humidity / 100) + a * air / (b + air);
+      const dewPoint = b * gamma / (a - gamma);
+      const difference = steel - dewPoint;
+      const shownDifference = Math.abs(difference) < 0.05 ? 0 : difference;
+
+      document.querySelector("#dewpoint").textContent = `${numberFormat.format(dewPoint)} °C`;
+      document.querySelector("#difference").textContent = `Razlika do temperature jekla: ${shownDifference > 0 ? "+" : ""}${numberFormat.format(shownDifference)} °C`;
+      const status = document.querySelector("#status");
+      if (shownDifference <= 0) {
+        status.textContent = "Možna je kondenzacija: jeklo je pri rosišču ali pod njim.";
+        status.className = "status risk";
+      } else {
+        status.textContent = "Jeklo je nad rosiščem; neposredna kondenzacija po izračunu ni pričakovana.";
+        status.className = "status clear";
+      }
+    });
+  </script>
+</body>
+</html>
